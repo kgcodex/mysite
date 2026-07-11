@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="public/style.css" />
+    <title>from-parser-to-ssg</title>
+  </head>
+  <body>
+    <h1>From Parser to Static Site Generator</h1><p>Building the parser was only the first half of the problem. A parser can turn Markdown into HTML, but a static site generator needs to do much more than that.</p><p>It needs to:</p><ul><li>discover content files</li><li>parse and render them</li><li>wrap them in a page template</li><li>copy static assets</li><li>write the final site structure to an output directory</li></ul><h2>The target workflow</h2><p>The experience I want from Doxite is intentionally simple:</p><pre><code class="language-bash">doxite init my-site
+</code></pre><p>Then the user writes Markdown files inside a content directory, adds assets to a public directory, and eventually runs a build command to generate the final site.</p><p>The project structure is intentionally minimal:</p><pre><code class="language-text">my-site/
+├── public/
+└── src/
+    └── index.md
+</code></pre><h2>The build pipeline</h2><p>The pipeline I’m building now looks like this:</p><ol><li>Find every Markdown file in <code>src/</code></li><li>Parse the file into HTML nodes</li><li>Render those nodes into HTML</li><li>Inject the generated HTML into a base page template</li><li>Write the final HTML into the output directory</li><li>Copy everything from <code>public/</code> into the generated site</li></ol><p>That is the point where Doxite stops being “just a parser project” and becomes a usable SSG.</p><h2>Why keep the template internal?</h2><p>One design choice I like is keeping the base template inside the package instead of exposing it to the user immediately.</p><p>That means the user experience stays simple:</p><ul><li>write Markdown in <code>src/</code></li><li>put assets in <code>public/</code></li><li>run the build</li></ul><p>Internally, Doxite can still inject the rendered content into a common HTML shell. That gives a clean default experience and keeps the early CLI focused.</p><h2>What the parser already enables</h2><p>The parser already supports the pieces needed for a blog/docs site:</p><ul><li>headings</li><li>paragraphs</li><li>lists</li><li>blockquotes</li><li>fenced code blocks</li><li>inline links and images</li></ul><p>For example, a post can include code like this:</p><pre><code class="language-python">def build_site() -> None:
+    print("Building site...")
+</code></pre><p>or a quote like this:</p><pre><blockquote> The parser is the hard part. Once the rendering works, the rest of the SSG becomes mostly file orchestration.
+</blockquote></pre><h2>Where the complexity shifts</h2><p>Once the parser is done, the complexity moves away from text parsing and into:</p><ul><li>CLI design</li><li>file discovery</li><li>routing and output paths</li><li>template rendering</li><li>copying static assets</li><li>testing the build flow end-to-end</li></ul><p>That’s a much more manageable kind of complexity.</p><h2>Continue reading</h2><p>The next step for Doxite is polishing the build flow and turning the current prototype into something publishable.</p><p>That’s what I talk about in <a href="whats-next-for-doxite.html">What’s Next for Doxite</a>.</p><p>You can also go back to <a href="writing-a-markdown-parser.html">Writing a Markdown Parser from Scratch</a> or return to <a href="index.html">Home</a>.</p>
+  </body>
+</html>

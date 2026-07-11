@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="public/style.css" />
+    <title>whats-next-for-doxite</title>
+  </head>
+  <body>
+    <h1>What’s Next for Doxite</h1><p>Doxite already has the most important low-level component: a custom Markdown parser that can turn Markdown into HTML. It also has the beginnings of a CLI.</p><p>The next phase is about turning those pieces into a coherent tool.</p><h2>Immediate next steps</h2><h3>1. Internal template handling</h3><p>Right now the template system is intentionally simple. The plan is to keep a built-in base template inside the package and inject rendered page content into it.</p><p>That keeps the initial user flow clean while still allowing Doxite to produce complete HTML pages.</p><h2>Medium-term goals</h2><p>After the build flow works, the next useful features are:</p><ul><li><code>doxite watch</code> for rebuilding automatically during development</li><li>frontmatter support for page metadata</li><li>better page title / metadata injection</li><li>more polished project scaffolding</li></ul><h2>Parser improvements I may revisit</h2><p>The parser is already good enough for the first release, but there are still areas that could be improved later:</p><ul><li>paragraph grouping rules</li><li>more explicit block termination behavior</li><li>additional Markdown constructs</li><li>cleaner quote rendering semantics</li></ul><p>The important thing is that the parser architecture is already good enough to build on.</p><h2>Why I’m happy with the current direction</h2><p>One thing I like about Doxite is that it has stayed small. It’s easy for a project like this to grow into a complicated half-framework. I’d rather keep it opinionated and understandable.</p><p>If Doxite becomes a tool where someone can:</p><ol><li>initialize a project</li><li>write Markdown files</li><li>build a static site</li><li>understand how the whole thing works</li></ol><p>then it will have achieved exactly what I wanted from it.</p><h2>Read the full series</h2><ul><li><a href="why-i-built-doxite.html">Why I Built Doxite</a></li><li><a href="writing-a-markdown-parser.html">Writing a Markdown Parser from Scratch</a></li><li><a href="from-parser-to-ssg.html">From Parser to Static Site Generator</a></li></ul><p>Or return to the <a href="index.html">home page</a>.</p>
+  </body>
+</html>
